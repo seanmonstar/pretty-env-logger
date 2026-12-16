@@ -1,13 +1,13 @@
 # pretty-env-logger
 
-[![Crates.io](https://img.shields.io/crates/v/pretty_env_logger.svg)](https://crates.io/crates/pretty_env_logger)
+[![crates.io](https://img.shields.io/crates/v/pretty_env_logger.svg)](https://crates.io/crates/pretty_env_logger)
 [![Docs](https://docs.rs/pretty_env_logger/badge.svg)](https://docs.rs/pretty_env_logger)
-[![MIT/APACHE-2.0](https://img.shields.io/crates/l/pretty_env_logger.svg)](https://crates.io/crates/pretty_env_logger)
-[![Travis CI](https://travis-ci.org/seanmonstar/pretty-env-logger.svg?branch=master)](https://travis-ci.org/seanmonstar/pretty-env-logger)
+[![MIT/APACHE-2.0](https://img.shields.io/crates/l/pretty_env_logger.svg)](https://github.com/seanmonstar/pretty-env-logger#license)
+[![GitHub Actions](https://github.com/seanmonstar/pretty-env-logger/actions/workflows/ci.yml/badge.svg)](https://github.com/seanmonstar/pretty-env-logger/actions)
 
-A simple logger built on top of [env_logger](https://docs.rs/env_logger).
-It is configured via an environment variable and writes to standard
-error with nice colored output for log levels.
+A simple logger built on top of [env_logger](https://docs.rs/env_logger). It is
+configured via an environment variable and writes to standard error with nice
+colored output for log levels.
 
 ![example output](readme-example.png)
 
@@ -18,7 +18,7 @@ Add the dependency to your `Cargo.toml`:
 ```toml
 [dependencies]
 log = "0.4"
-pretty_env_logger = "0.4"
+pretty_env_logger = "0.6"
 ```
 
 Add some usage to your application:
@@ -45,6 +45,7 @@ RUST_LOG=trace cargo run
 
 Licensed under either of
 
-- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE) or http://apache.org/licenses/LICENSE-2.0)
-- MIT license ([LICENSE-MIT](LICENSE-MIT) or http://opensource.org/licenses/MIT)
-
+- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE) or
+  https://apache.org/licenses/LICENSE-2.0)
+- MIT license ([LICENSE-MIT](LICENSE-MIT) or
+  https://opensource.org/license/mit)
