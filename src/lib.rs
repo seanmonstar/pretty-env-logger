@@ -154,11 +154,39 @@ pub fn try_init_timed_custom_env(
     builder.try_init()
 }
 
-/// Returns a `env_logger::Builder` for further customization.
+/// Returns a builder with a custom format showing the level, target and message.
 ///
-/// This method will return a colored and formatted `env_logger::Builder`
-/// for further customization. Refer to env_logger::Build crate documentation
-/// for further details and usage.
+/// The target defaults to the module path, but a log call can set it explicitly.
+/// The `env_logger` switches `format_module_path(false)` and `format_target(false)`
+/// only affect its default format. To omit both fields, first switch back to
+/// that format (which also replaces the pretty layout):
+///
+/// ```
+/// extern crate pretty_env_logger;
+///
+/// let mut builder = pretty_env_logger::formatted_builder();
+/// builder.default_format()
+///     .format_module_path(false)
+///     .format_target(false)
+///     .format_timestamp(None)
+///     .parse_filters("warn");
+/// builder.init();
+/// ```
+///
+/// For a custom layout without the target, replace the format closure instead:
+///
+/// ```
+/// extern crate pretty_env_logger;
+/// use std::io::Write;
+///
+/// let mut builder = pretty_env_logger::formatted_builder();
+/// builder.format(|buf, record| {
+///     let level = record.level();
+///     let style = buf.default_level_style(level);
+///     writeln!(buf, " {style}{level:<5}{style:#} > {}", record.args())
+/// });
+/// builder.parse_filters("warn").init();
+/// ```
 pub fn formatted_builder() -> Builder {
     let mut builder = Builder::new();
 
@@ -182,11 +210,10 @@ pub fn formatted_builder() -> Builder {
     builder
 }
 
-/// Returns a `env_logger::Builder` for further customization.
+/// Returns a builder with a timestamp before the level, target and message.
 ///
-/// This method will return a colored and time formatted `env_logger::Builder`
-/// for further customization. Refer to env_logger::Build crate documentation
-/// for further details and usage.
+/// Like [`formatted_builder`], this installs a custom format. See its example
+/// for how to omit the target using the default formatter.
 pub fn formatted_timed_builder() -> Builder {
     let mut builder = Builder::new();
 
